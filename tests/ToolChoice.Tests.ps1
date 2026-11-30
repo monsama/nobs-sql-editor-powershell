@@ -68,6 +68,10 @@ try {
     Check ($info.Md5 -ceq '2e833921898a9a030ea6bfe81bd811bc') "the ZIP's own checksum, lowercased" $info.Md5
     Check ($null -eq (Get-MysqlDownloadInfo '<html>nothing</html>')) 'no archive named, nothing claimed'
     Check ($null -eq (Get-MysqlDownloadInfo '(mysql-9.1.0-winx64.zip) and no checksum').Md5) 'no checksum on the page, none invented'
+    # As the page named it in November 2026: a version with a fourth part.
+    $info = Get-MysqlDownloadInfo ($page.Replace('8.4.11', '8.4.13.1'))
+    Check ($info.File -eq 'mysql-8.4.13.1-winx64.zip' -and $info.Version -eq '8.4.13.1') 'a four-part version (8.4.13.1)' "$($info.File) $($info.Version)"
+    Check ($info.Md5 -ceq '2e833921898a9a030ea6bfe81bd811bc') "and the ZIP's own checksum" $info.Md5
 
     "`n-- the client binaries and the OpenSSL they load are taken from the archive --"
     Check ((Get-MysqlZipMember 'mysql-8.4.11-winx64/bin/mysql.exe') -eq 'mysql.exe') 'bin/mysql.exe'

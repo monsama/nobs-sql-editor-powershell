@@ -4387,8 +4387,9 @@ function Get-MysqlDownloadDefaults {
     }
 }
 # The ZIP archive named on MySQL's download page, its version, and the MD5 printed after it.
+# A version can have a fourth part: MySQL put out 8.4.13.1 (November 2026) as the 8.4 download.
 function Get-MysqlDownloadInfo { param([string]$Html)
-    $m = [regex]::Match($Html, '\((mysql-(\d+\.\d+\.\d+)-winx64\.zip)\)')
+    $m = [regex]::Match($Html, '\((mysql-(\d+\.\d+\.\d+(?:\.\d+)?)-winx64\.zip)\)')
     if (-not $m.Success) { return $null }
     $after = $Html.Substring($m.Index + $m.Length)
     if ($after.Length -gt 2000) { $after = $after.Substring(0, 2000) }
